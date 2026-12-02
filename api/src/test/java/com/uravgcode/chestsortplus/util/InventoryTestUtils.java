@@ -6,6 +6,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.*;
+import java.util.stream.IntStream;
 
 @NullMarked
 public final class InventoryTestUtils {
@@ -28,13 +29,10 @@ public final class InventoryTestUtils {
     public static void randomizeInventory(Inventory inventory, int occupiedSlots, Material[] materials, long seed) {
         final var random = new Random(seed);
 
-        final var slots = new ArrayList<Integer>(inventory.getSize());
-        for (int i = 0; i < inventory.getSize(); ++i) {
-            slots.add(i);
-        }
-
+        final var slots = new ArrayList<>(IntStream.range(0, inventory.getSize()).boxed().toList());
         Collections.shuffle(slots, random);
 
+        inventory.clear();
         for (int i = 0; i < occupiedSlots; ++i) {
             final var material = materials[random.nextInt(materials.length)];
 
