@@ -57,6 +57,7 @@ public final class SpawnEggs extends Category {
             "BOGGED_SPAWN_EGG",
             "CAMEL_HUSK_SPAWN_EGG",
             "DROWNED_SPAWN_EGG",
+            "FROSTBITE_SPAWN_EGG",
             "HUSK_SPAWN_EGG",
             "PARCHED_SPAWN_EGG",
             "SKELETON_SPAWN_EGG",

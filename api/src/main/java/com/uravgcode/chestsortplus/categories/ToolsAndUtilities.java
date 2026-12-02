@@ -171,7 +171,8 @@ public final class ToolsAndUtilities extends Category {
             "MUSIC_DISC_PIGSTEP",
             "MUSIC_DISC_TEARS",
             "MUSIC_DISC_LAVA_CHICKEN",
-            "MUSIC_DISC_BOUNCE"
+            "MUSIC_DISC_BOUNCE",
+            "MUSIC_DISC_FLURRY"
         ));
     }
 }

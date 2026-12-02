@@ -34,6 +34,7 @@ public final class Ingredients extends Category {
             "STRING",
             "FEATHER",
             "SNOWBALL",
+            "ICE_BALL",
             "EGG",
             "BROWN_EGG",
             "BLUE_EGG",
