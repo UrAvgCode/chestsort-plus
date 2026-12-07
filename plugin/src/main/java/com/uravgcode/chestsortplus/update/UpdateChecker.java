@@ -38,6 +38,7 @@ public final class UpdateChecker {
     private static CompletableFuture<ComparableVersion> fetchLatestVersion() {
         return httpClient.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofString())
             .thenApply(response -> {
+                if (response.statusCode() != 200) throw new IllegalStateException("http status: " + response.statusCode());
                 final var json = JsonParser.parseString(response.body()).getAsJsonObject();
                 final var tagName = json.get("tag_name").getAsString();
                 return new ComparableVersion(tagName);
@@ -45,14 +46,12 @@ public final class UpdateChecker {
     }
 
     public static void checkForUpdate(ComponentLogger logger) {
-        try {
-            final var version = new ComparableVersion(PluginInfo.VERSION);
-            final var latestVersion = fetchLatestVersion().get();
+        final var version = new ComparableVersion(PluginInfo.VERSION);
+        fetchLatestVersion().thenAccept(latestVersion -> {
             if (latestVersion.compareTo(version) > 0) {
                 logger.info(Component.text("A new version is available: " + latestVersion, NamedTextColor.GREEN));
             }
-        } catch (Exception _) {
-        }
+        });
     }
 
     public static void sendVersionInfo(Audience audience) {

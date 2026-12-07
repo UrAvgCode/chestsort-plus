@@ -6,6 +6,10 @@ config:
   # current plugin version, do not change this
   version: ${version}
 
+updates:
+  # check for new versions on server startup
+  check: true
+
 categories:
   # load categories from external yaml files
   # external categories are not automatically updated
