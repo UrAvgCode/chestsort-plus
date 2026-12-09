@@ -1,3 +1,5 @@
+import xyz.jpenilla.resourcefactory.bukkit.Permission
+
 plugins {
     alias(libs.plugins.paperweight.userdev)
     alias(libs.plugins.resource.factory)
@@ -23,6 +25,17 @@ paperPluginYaml {
     description = "a modern lightweight chestsort plugin"
     website = "https://uravgcode.com"
     authors.add("UrAvgCode")
+
+    permissions {
+        register("chestsort.use") {
+            description = "allows access to sorting features"
+            default = Permission.Default.TRUE
+        }
+        register("chestsort.admin") {
+            description = "allows access to admin commands"
+            default = Permission.Default.OP
+        }
+    }
 }
 
 runPaper {
